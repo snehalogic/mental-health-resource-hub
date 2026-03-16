@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #F8F9FA;
+            color: #0057B7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-box {
+            width: 100%;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: 4px solid #FFD700;
+        }
+
+        .dashboard-box p, .dashboard-box ul {
+            margin-top: 10px;
+            line-height: 1.6;
+            color: #333;
+            padding: 0 10px;
+        }
+
+        .dashboard-box ul {
+            padding-left: 20px;
+        }
+
+       
+        .menu-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background-color: #0057B7;
+            color: white;
+            border: none;
+            font-size: 24px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover {
+            background-color: #FFD700;
+            color: #0057B7;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: -270px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background:#0057B7;
+            color: white;
+            transition: 0.3s;
+            padding-top: 60px;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 15px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #FFD700;
+            color: #0057B7;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .user-info-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background-color: #FFD700;
+            color: #0057B7;
+            border: none;
+            font-size: 16px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .user-info-btn:hover {
+            background-color: #E6C200;
+        }
+
+        .user-info-dropdown {
+            display: none;
+            position: fixed;
+            top: 50px;
+            right: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            width: 250px;
+        }
+
+        .user-info-dropdown p {
+            margin: 5px 0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+   
+   
+    <div class="sidebar" id="sidebar">
+        <span class="close-btn" onclick="toggleMenu()">✖</span>
+        <a href="mood-tracker.html">Mood Tracker</a>
+        <a href="journal.php">Journal</a>
+        <a href="self-care.html">Self-Care</a>
+        <a href="events_calender.php">Events & Seminars</a>
+        <a href="blog_submit.php">Write blogs</a>
+        <a href="blog_display">View blogs</a>
+        <a href="rate-us.html">Rate Us</a>
+        <a href="complaint.php">Grievances</a>
+        <a href="login.html">logout</a>
+    </div>
+
+    <div class="container">
+        <h1>Welcome to Your Mental Health Resource Hub 💙💛</h1>
+        <div class="dashboard-box">
+            <p>Your mental health matters, and this space is designed to help you prioritize self-care, track your well-being, and find moments of peace in your daily life.</p>
+            <p><strong>What You’ll Find Here:</strong></p>
+            <ul>
+                <li>✨ Mood Tracker – Log your emotions daily and track patterns.</li>
+                <li>📖 Journal Prompts – Reflect on your thoughts and emotions.</li>
+                <li>⏳ Breathing Exercises – Guided sessions to reduce stress.</li>
+                <li>✔ Self-Care Checklist – Create and complete tasks.</li>
+                <li>🎭 Self-Care Jar – Get random self-care suggestions.</li>
+                <li>🎵 Comfort Corner – Listen to calming sounds.</li>
+                <li>🧘 Grounding Techniques – Interactive exercises for relaxation.</li>
+                and so much more!
+            </ul>
+            <p>This website is a safe space for you to focus on your well-being without judgment. You deserve peace. 💖</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            var sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("active");
+        }
+
+        function toggleUserInfo() {
+            var dropdown = document.getElementById("userInfoDropdown");
+            dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+        }
+    </script>
+</body>
+</html>

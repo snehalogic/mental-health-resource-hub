@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Care Hub</title>
+    <style>
+    
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #F8F9FA, #E3E6EB);
+    color: #0057B7;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    text-align: center;
+    background: transparent;
+    border: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0, 87, 183, 0.3);
+}
+
+
+.introduction {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #333;
+    line-height: 1.6;
+    background: transparent;
+    border-radius: 10px;
+}
+
+
+button {
+    background-color: #FFD700;
+    color: #0057B7;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    margin-top: 10px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background-color: #FFC107;
+    transform: scale(1.05);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+}
+
+input[type='text'] {
+    padding: 12px;
+    width: 80%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.section {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+.menu-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #0057B7;
+            color: white;
+            border: none;
+            font-size: 24px;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .menu-btn:hover {
+            background-color: #FFD700;
+            color: #0057B7;
+        }
+
+    
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background:#0057B7;
+            color: white;
+            transition: 0.3s;
+            padding-top: 60px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: #FFD700;
+            color: #0057B7;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+      
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+
+#self-care-checklist, #journal-prompts, #breathing-timer, #self-care-jar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 0;
+}
+
+        .celebration {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            font-size: 24px;
+            color: gold;
+            animation: fall 2s ease-in-out;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-100px) scale(1); opacity: 1; }
+            100% { transform: translateY(100vh) scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <div class="sidebar" id="sidebar">
+        <span class="close-btn" onclick="toggleMenu()">✖</span>
+        <a href="dashboard.html">Home</a>
+        <a href="mood-tracker.html">Mood Tracker</a>
+        <a href="journal.php">Journal</a>
+        <a href="events_calender.php">Events & Seminars</a>
+        <a href="blog_display.php">View blogs</a>
+        <a href="blog_submit.php">Write blogs</a>
+        <a href="rate-us.html">Rate us</a>
+        <a href="complaint.php">Grievances</a>
+        <a href="login.html">logout</a>
+    </div>
+
+
+    <h1>Welcome to your Self-Care Hub! 🌿</h1>
+    <div class="box" id="introduction"><p>Taking care of your mental and emotional well-being is just as important as taking care of your physical health. This page is designed to provide you with simple, effective tools to help you practice self-care daily. Whether you need to track your tasks, reflect on your thoughts, practice calming exercises, or find comfort in soothing activities, this hub is here to support you. Explore the different sections below and take a step towards a healthier, happier you!</p></div>
+    
+    <div class="container">
+        <div class="box">
+            <h2>Self-Care Checklist ✔️</h2>
+            <p>Use this checklist to add and track your daily self-care tasks. Click 'Add Task' to insert a new item, and check them off as you complete them!</p>
+            <input type="text" id="taskInput" placeholder="Enter a task">
+            <button onclick="addTask()">Add Task</button>
+            <div id="taskList"></div>
+        </div>
+        <div class="box">
+            <h2>Journal Prompts 📖</h2>
+            <p id="journalPrompt">Click 'New Prompt' to get a random journaling topic to reflect on. You can also go to your journal to write your thoughts and track progress.</p>
+            <button onclick="generatePrompt()">New Prompt</button>
+            <button onclick="location.href='journal.html'">Go to Journal</button>
+        </div>
+        <div class="box">
+            <h2>Breathing Timer ⏳</h2>
+            <p id="breathingMessage">A guided breathing exercise to help you relax and reduce stress. Click 'Start' to begin a timed breathing session with on-screen instructions.</p>
+            <button onclick="startBreathing()">Start</button>
+        </div>
+        <div class="box">
+            <h2>Self-Care Jar 🎭</h2>
+            <p id="selfCareActivity">Need self-care ideas? Click 'New Activity' to receive a random self-care suggestion that you can try today!</p>
+            <button onclick="generateSelfCare()">New Activity</button>
+        </div>
+    </div>
+    
+    <script>
+        function addTask() {
+            const taskText = document.getElementById('taskInput').value;
+            if (!taskText) return;
+            
+            const taskEntry = document.createElement('div');
+            taskEntry.classList.add('task-entry');
+            
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    showCelebration();
+                }
+            });
+            
+            const taskLabel = document.createElement('span');
+            taskLabel.textContent = taskText;
+            taskLabel.style.marginLeft = '10px';
+            
+            taskEntry.appendChild(checkbox);
+            taskEntry.appendChild(taskLabel);
+            document.getElementById('taskList').appendChild(taskEntry);
+            
+            document.getElementById('taskInput').value = '';
+        }
+        
+        function showCelebration() {
+            const celebration = document.createElement('div');
+            celebration.classList.add('celebration');
+            celebration.textContent = '🎉 Well Done!';
+            document.body.appendChild(celebration);
+            setTimeout(() => {
+                celebration.remove();
+            }, 2000);
+        }
+        
+        function generatePrompt() {
+            const prompts = [
+                "What made you smile today?",
+                "Write about a time you felt truly at peace.",
+                "What are three things you're grateful for?"
+            ];
+            document.getElementById('journalPrompt').textContent = prompts[Math.floor(Math.random() * prompts.length)];
+        }
+        
+        function generateSelfCare() {
+            const activities = [
+                "Go for a walk outside.",
+                "Write a letter to your future self.",
+                "Listen to your favorite song."
+            ];
+            document.getElementById('selfCareActivity').textContent = activities[Math.floor(Math.random() * activities.length)];
+        }
+        
+        function startBreathing() {
+            let messages = ["Breathe in...", "Hold...", "Breathe out..."];
+            let index = 0;
+            document.getElementById('breathingMessage').textContent = messages[index];
+            let interval = setInterval(() => {
+                index = (index + 1) % messages.length;
+                document.getElementById('breathingMessage').textContent = messages[index];
+            }, 4000);
+            setTimeout(() => clearInterval(interval), 16000);
+        }
+    </script>
+    <script>
+        function toggleMenu() {
+            var sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("active");
+        }
+    </script>
+</body>
+</html>
